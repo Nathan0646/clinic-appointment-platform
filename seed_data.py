@@ -1,6 +1,6 @@
 # seed_data.py
 import random
-import pyodbc
+from app.db import get_db_connection
 from datetime import datetime, timedelta
 from faker import Faker
 
@@ -37,7 +37,7 @@ def hour_weight(h: int) -> float:
     return {9:1.3,10:1.5,11:1.4,12:0.6,13:1.0,14:1.2,15:1.3,16:1.0,17:0.5}.get(h, 0.0)
 
 def main():
-    conn = pyodbc.connect(CONN)
+    conn = get_db_connection()
     cur = conn.cursor()
     random.seed(42)  # reproducible
 
