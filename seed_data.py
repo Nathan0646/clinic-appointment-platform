@@ -6,13 +6,6 @@ from faker import Faker
 
 fake = Faker("en_GB")
 
-CONN = (
-    "DRIVER={ODBC Driver 18 for SQL Server};"
-    "SERVER=NL\\SQLEXPRESS;" 
-    "DATABASE=ClinicDB;"
-    "Trusted_Connection=yes;TrustServerCertificate=yes;"
-)
-
 SPECIALISATIONS = {
     "General Practice": ["Consultation", "Health Check"],
     "Dermatology":      ["Skin Consultation", "Mole Check"],

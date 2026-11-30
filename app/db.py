@@ -7,8 +7,7 @@ load_dotenv()
 def get_db_connection():
     driver = os.getenv("DB_DRIVER", "ODBC Driver 18 for SQL Server")
     
-    # Read the server from .env, default to NL\SQLEXPRESS if not found
-    server = os.getenv("DB_SERVER", "localhost\\SQLEXPRESS")
+    # Read the server from .env, default to localhost\SQLEXPRESS if not found    server = os.getenv("DB_SERVER", "localhost\\SQLEXPRESS")
     
     # Replace double backslashes with single backslashes just in case
     # python-dotenv reads them literally as two characters.

@@ -22,7 +22,7 @@ This system consists of three main components:
 - **Frontend:** HTML5, CSS3, Vanilla JavaScript
 - **Business Intelligence:** Power BI Desktop
 - **Data Generation:** Faker (Python)
-- > Connects to SQL Server using Windows Authentication (`Trusted_Connection=yes`).
+- **Authentication:** Connects to SQL Server using Windows Authentication (`Trusted_Connection=yes`).
 
 ## Repository Structure
 - `/app` - Flask backend (routes, validators, database connection)
