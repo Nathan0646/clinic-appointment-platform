@@ -3,6 +3,7 @@
 -- ============================================================
 
 USE ClinicDB
+GO
 
 CREATE TABLE Patients (
     PatientID     INT IDENTITY(1,1) PRIMARY KEY,
@@ -71,21 +72,7 @@ CREATE INDEX IX_Appointments_Doctor   ON Appointments(DoctorID, AppointmentDate)
 CREATE INDEX IX_Appointments_Patient  ON Appointments(PatientID, AppointmentDate);
 CREATE INDEX IX_Appointments_Status   ON Appointments(Status);
 
--- Sanity Checks
-SELECT COUNT(*) FROM Appointments; -- Should be around 3000
-SELECT Status, COUNT(*) FROM Appointments GROUP BY Status; -- Should be mostly Completed/Scheduled
-SELECT TOP 10 * FROM Appointments ORDER BY AppointmentDate DESC;
-
-SELECT TOP 5 DoctorID, ServiceID 
-FROM DoctorServices;
-
-SELECT TOP 1 PatientID FROM Patients;
-
-SELECT TOP 10 AppointmentID, AppointmentDate, Status 
-FROM Appointments 
-ORDER BY AppointmentID DESC;
-
-
+GO
 CREATE VIEW vw_AppointmentAnalytics AS
 SELECT 
     a.AppointmentID,
@@ -103,3 +90,17 @@ JOIN Patients p ON a.PatientID = p.PatientID
 JOIN Doctors d ON a.DoctorID = d.DoctorID
 JOIN Services s ON a.ServiceID = s.ServiceID
 LEFT JOIN Payments pay ON a.AppointmentID = pay.AppointmentID;
+
+-- Sanity Checks
+SELECT COUNT(*) FROM Appointments; -- Should be around 3000
+SELECT Status, COUNT(*) FROM Appointments GROUP BY Status; -- Should be mostly Completed/Scheduled
+SELECT TOP 10 * FROM Appointments ORDER BY AppointmentDate DESC;
+
+SELECT TOP 5 DoctorID, ServiceID 
+FROM DoctorServices;
+
+SELECT TOP 1 PatientID FROM Patients;
+
+SELECT TOP 10 AppointmentID, AppointmentDate, Status 
+FROM Appointments 
+ORDER BY AppointmentID DESC;
