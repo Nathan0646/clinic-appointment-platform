@@ -9,7 +9,6 @@ This system consists of three main components:
 3. **Web App & Analytics (JS / Power BI):** A receptionist booking interface and an interactive Power BI dashboard connected directly to the SQL Server.
 
 ## Screenshots
-*(Make sure the image files are in the same folder as this README)*
 
 ### Web App (Reception & Booking)
 ![Web App](web_app_screenshot.png)
