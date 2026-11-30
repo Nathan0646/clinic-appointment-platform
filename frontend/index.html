@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Appointment Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Clinic Operations</h1>
+        <p>Reception & Patient Portal</p>
+    </header>
+
+    <main class="dashboard">
+        <!-- LEFT SIDE: Reception View -->
+        <section class="panel reception-panel">
+            <div class="panel-header">
+                <h2>Today's Schedule</h2>
+                <button id="refresh-btn" class="btn btn-secondary">Refresh</button>
+            </div>
+            
+            <table id="appointments-table">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Service</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="appointments-body">
+                    <!-- Rows will be injected by JavaScript here -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- RIGHT SIDE: Patient Booking Form -->
+        <section class="panel booking-panel">
+            <h2>Book an Appointment</h2>
+            <form id="booking-form">
+                <div class="form-group">
+                    <label for="patient-id">Patient ID (for demo)</label>
+                    <input type="number" id="patient-id" value="801" min="801" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="doctor-select">Select Doctor</label>
+                    <select id="doctor-select" required>
+                        <option value="">-- Choose a Doctor --</option>
+                        <!-- Options injected by JS -->
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="service-select">Select Service</label>
+                    <select id="service-select" required>
+                        <option value="">-- Choose a Service --</option>
+                        <!-- Options injected by JS -->
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="appointment-date">Date & Time</label>
+                    <input type="datetime-local" id="appointment-date" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Book Appointment</button>
+                <div id="form-message" class="message"></div>
+            </form>
+        </section>
+    </main>
+
+    <script src="script.js?v=3"></script>
+</body>
+</html>

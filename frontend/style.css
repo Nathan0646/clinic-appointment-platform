@@ -1,0 +1,70 @@
+:root {
+    --primary: #0056b3;
+    --primary-hover: #004494;
+    --bg: #f4f7f6;
+    --surface: #ffffff;
+    --text: #333333;
+    --border: #e2e8f0;
+    --danger: #e53e3e;
+    --success: #38a169;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
+
+header { background-color: var(--primary); color: white; padding: 1.5rem 2rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+header h1 { font-size: 1.8rem; }
+header p { opacity: 0.8; font-size: 0.9rem; }
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.panel {
+    background: var(--surface);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.panel h2 { margin-bottom: 1rem; color: var(--primary); font-size: 1.3rem; }
+
+/* Table Styles */
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+th { background-color: #f8fafc; font-weight: 600; color: #64748b; font-size: 0.85rem; text-transform: uppercase; }
+tr:hover { background-color: #f8fafc; }
+
+/* Form Styles */
+.form-group { margin-bottom: 1rem; }
+label { display: block; margin-bottom: 0.5rem; font-weight: 500; font-size: 0.9rem; }
+input, select { width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 4px; font-size: 1rem; }
+input:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px rgba(0,86,179,0.2); }
+
+.btn { padding: 0.6rem 1rem; border: none; border-radius: 4px; cursor: pointer; font-size: 0.9rem; font-weight: 600; transition: background 0.2s; }
+.btn-primary { background: var(--primary); color: white; width: 100%; margin-top: 1rem; }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-secondary { background: #e2e8f0; color: var(--text); }
+.btn-secondary:hover { background: #cbd5e1; }
+
+/* Action Buttons inside Table */
+.action-btn { padding: 0.3rem 0.6rem; font-size: 0.75rem; margin-right: 0.3rem; border-radius: 4px; cursor: pointer; border: none; }
+.btn-cancel { background: #fed7d7; color: var(--danger); }
+.btn-reschedule { background: #ebf8ff; color: var(--primary); }
+
+/* Status badges */
+.status-Scheduled { color: var(--primary); font-weight: bold; }
+.status-Completed { color: var(--success); font-weight: bold; }
+.status-Cancelled { color: var(--danger); font-weight: bold; }
+.status-NoShow { color: #d69e2e; font-weight: bold; }
+
+.message { margin-top: 1rem; padding: 0.75rem; border-radius: 4px; display: none; font-size: 0.9rem; }
+.message.success { display: block; background: #c6f6d5; color: var(--success); }
+.message.error { display: block; background: #fed7d7; color: var(--danger); }
