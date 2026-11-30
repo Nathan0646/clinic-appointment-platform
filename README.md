@@ -5,7 +5,7 @@ A full-stack data platform designed for a healthcare clinic. This project handle
 ## Project Overview
 This system consists of three main components:
 1. **Relational Database (SQL Server):** A normalized schema with foreign keys, indexes, and a Python seed script to generate realistic fake data (3,000+ appointments).
-2. **REST API (Python/Flask):** A secure backend that handles booking, canceling, and rescheduling appointments with strict server-side validation (e.g., preventing double bookings).
+2. **REST API (Python/Flask):** A backend that handles booking, canceling, and rescheduling appointments, with server-side validation (e.g., preventing double bookings).
 3. **Web App & Analytics (JS / Power BI):** A receptionist booking interface and an interactive Power BI dashboard connected directly to the SQL Server.
 
 ## Screenshots
@@ -22,6 +22,7 @@ This system consists of three main components:
 - **Frontend:** HTML5, CSS3, Vanilla JavaScript
 - **Business Intelligence:** Power BI Desktop
 - **Data Generation:** Faker (Python)
+- > Connects to SQL Server using Windows Authentication (`Trusted_Connection=yes`).
 
 ## Repository Structure
 - `/app` - Flask backend (routes, validators, database connection)
@@ -36,7 +37,7 @@ Follow these steps in order to set up the database, generate data, and run the f
 **1. Database Setup**
 1. Open SQL Server Management Studio (SSMS) or VS Code.
 2. Create a new database named `ClinicDB`.
-3. Run your schema script (e.g., `schema.sql`) to create the tables and the `vw_AppointmentAnalytics` view.
+3. Run `ClinicDB_Tables.sql` to create the tables and the `vw_AppointmentAnalytics` view.
 
 **2. Environment & Data**
 Open a terminal in the project root and run:
