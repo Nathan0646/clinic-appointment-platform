@@ -165,9 +165,14 @@ async function rescheduleAppointment(id) {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ appointment_date: newDate })
         });
-        if (response.ok) fetchAppointments();
-        else alert("Failed to reschedule.");
+        const data = await response.json();
+        if (response.ok) {
+            fetchAppointments();
+        } else {
+            alert(data.errors ? data.errors.join(', ') : data.error);
+        }
     } catch (error) {
         console.error("Error rescheduling:", error);
+        alert("Network error. Is the Flask server running?");
     }
 }

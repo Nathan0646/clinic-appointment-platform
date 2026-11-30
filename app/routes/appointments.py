@@ -1,9 +1,9 @@
 # app/routes/appointments.py
 import pyodbc
-from flask import Blueprint, request, jsonify
+from flask import Blueprint, request, jsonify, current_app
 from datetime import datetime
 from app.db import get_db_connection
-from app.validators import validate_booking_data
+from app.validators import validate_booking_data, parse_datetime, doctor_is_booked
 
 bp = Blueprint('appointments', __name__, url_prefix='/api/appointments')
 
@@ -67,10 +67,7 @@ def book_appointment():
 
     try:
         # Fix the datetime string format for SQL Server
-        date_str = data['appointment_date'].replace('Z', '+00:00')
-        if len(date_str) == 16:
-            date_str += ":00"
-        appt_dt = datetime.fromisoformat(date_str)
+        appt_dt = parse_datetime(data['appointment_date'])
 
         cur.execute("""
             INSERT INTO Appointments (PatientID, DoctorID, ServiceID, AppointmentDate, Status, PriceAtBooking)
@@ -88,9 +85,10 @@ def book_appointment():
     except pyodbc.IntegrityError:
         conn.rollback()
         return jsonify({"error": "Database integrity error. Check if IDs exist."}), 400
-    except Exception as e:
+    except Exception:
         conn.rollback()
-        return jsonify({"error": str(e)}), 500
+        current_app.logger.exception("Failed to book appointment")
+        return jsonify({"error": "Something went wrong while booking the appointment."}), 500
     finally:
         conn.close()
 
@@ -110,19 +108,36 @@ def cancel_appointment(id):
 # 4. RESCHEDULE AN APPOINTMENT
 @bp.route('/<int:id>/reschedule', methods=['PATCH'])
 def reschedule_appointment(id):
-    data = request.get_json()
+    data = request.get_json(silent=True)
     if not data or 'appointment_date' not in data:
-         return jsonify({"error": "New appointment_date is required"}), 400
-         
+        return jsonify({"error": "New appointment_date is required"}), 400
+
+    new_dt = parse_datetime(data['appointment_date'])
+    if new_dt is None:
+        return jsonify({"errors": ["Invalid date format. Use ISO 8601 (e.g. 2026-12-01T14:30:00)"]}), 422
+
     conn = get_db_connection()
-    cur = conn.cursor()
-    cur.execute("UPDATE Appointments SET AppointmentDate = ? WHERE AppointmentID = ? AND Status = 'Scheduled'", (data['appointment_date'], id))
-    if cur.rowcount == 0:
+    try:
+        cur = conn.cursor()
+        cur.execute(
+            "SELECT DoctorID FROM Appointments WHERE AppointmentID = ? AND Status = 'Scheduled'",
+            (id,)
+        )
+        row = cur.fetchone()
+        if not row:
+            return jsonify({"error": "Appointment not found or cannot be rescheduled."}), 404
+
+        if doctor_is_booked(cur, row[0], new_dt, exclude_appointment_id=id):
+            return jsonify({"errors": ["This doctor is already booked at this exact time."]}), 422
+
+        cur.execute(
+            "UPDATE Appointments SET AppointmentDate = ? WHERE AppointmentID = ? AND Status = 'Scheduled'",
+            (new_dt, id)
+        )
+        conn.commit()
+        return jsonify({"message": "Appointment rescheduled"}), 200
+    finally:
         conn.close()
-        return jsonify({"error": "Appointment not found or cannot be rescheduled."}), 404
-    conn.commit()
-    conn.close()
-    return jsonify({"message": "Appointment rescheduled"}), 200
 
 # 5. GET ALL DOCTORS
 @bp.route('/doctors', methods=['GET'])
